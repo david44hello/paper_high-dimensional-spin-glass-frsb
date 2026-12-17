@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "SpinGlassHighDim",
+  "definition_names": [],
+  "theorem_names": [
+    "SpinGlassHighDim.lemma_2_2",
+    "SpinGlassHighDim.sec_2_comparison",
+    "SpinGlassHighDim.thm_2_1_reduction",
+    "SpinGlassHighDim.thm_2_1_upper",
+    "SpinGlassHighDim.thm_2_1_beta_deriv",
+    "SpinGlassHighDim.thm_2_1_beta_deriv_bounds",
+    "SpinGlassHighDim.thm_2_1_field_lipschitz",
+    "SpinGlassHighDim.thm_2_1_beta_zero",
+    "SpinGlassHighDim.thm_2_1_field_reversal",
+    "SpinGlassHighDim.thm_2_1_ground_state",
+    "SpinGlassHighDim.sec_3_1_kernel",
+    "SpinGlassHighDim.lemma_3_1",
+    "SpinGlassHighDim.lemma_3_2",
+    "SpinGlassHighDim.lemma_3_3",
+    "SpinGlassHighDim.thm_3_4",
+    "SpinGlassHighDim.thm_3_4_poly",
+    "SpinGlassHighDim.cor_3_6_1",
+    "SpinGlassHighDim.cor_3_6_2",
+    "SpinGlassHighDim.cor_3_6_3",
+    "SpinGlassHighDim.thm_6_1",
+    "SpinGlassHighDim.thm_6_1_local",
+    "SpinGlassHighDim.thm_6_1_local_limit",
+    "SpinGlassHighDim.prop_6_3",
+    "SpinGlassHighDim.sec_1_2_half_mixture",
+    "SpinGlassHighDim.sec_3_regular_sequence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
