@@ -3,19 +3,14 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 
-for file in lean-toolchain lakefile.toml lake-manifest.json SpinGlassHighDim.lean CLAIM_MAP.tsv; do
+for file in lean-toolchain lakefile.toml lake-manifest.json SpinGlassHighDim.lean RegistryChallenge.lean RegistrySolution.lean comparator.json CLAIM_MAP.tsv PrintAxioms.lean FROZEN_STATEMENTS_SHA256SUMS; do
     if [[ ! -s "$file" ]]; then
         echo "Missing or empty release input: $file" >&2
         exit 1
     fi
 done
 
-if [[ ! -s FROZEN_STATEMENTS_SHA256SUMS ]]; then
-    echo "Missing or empty release input: FROZEN_STATEMENTS_SHA256SUMS" >&2
-    exit 1
-fi
-(cd .. && sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS)
-
+sha256sum -c FROZEN_STATEMENTS_SHA256SUMS
 python3 -B scripts/audit.py --scan
 
 if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
@@ -25,6 +20,7 @@ if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
     fi
     lake exe cache get
 fi
-lake --no-cache build
+
+lake --no-cache build SpinGlassHighDim RegistrySolution RegistryChallenge
 python3 -B scripts/audit.py
 echo 'PASS Build, source scan and mapped declaration audit.'

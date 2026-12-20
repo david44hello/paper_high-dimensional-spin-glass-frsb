@@ -1,0 +1,228 @@
+version: v0.4
+project:
+  name: Universal zero-field disorder chaos for weighted Gaussian Ising spin glasses
+  description: >-
+    The sole compared statement,
+    SpinGlassDisorderChaos.universal_zero_field_disorder_chaos, imports only
+    Mathlib with zero top-level custom definitions (using nine explicit
+    theorem-local let bindings), zero custom interface structures, and zero
+    custom axioms, and its proof in RegistrySolution uses zero open proofs
+    and only Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound) by privately importing the unconditional disorder-chaos proof
+    chain in SpinGlassHighDim.Proofs.LocalLimit. At zero external field (h = 0),
+    fixed inverse temperature beta > 0, and disorder correlation rho in (-1, 1),
+    Lean proves three coupled assertions formalizing Theorem 1.3(a) and
+    Theorem 6.1, equations (6.1)-(6.2) of the cited v2 preprint: (1) uniform
+    pairwise disorder chaos: for every epsilon > 0 there exists a single
+    positive threshold b > 0 such that
+    |E[<sigma_x sigma_y>_{g^(1)} <sigma_x sigma_y>_{g^(2)}]| <= epsilon across
+    all system sizes n, all symmetric nonnegative row-stochastic variance
+    matrices K with entries <= b, and all distinct sites x != y (including
+    immediate neighbors); (2) the finite-volume sitewise local overlap bound
+    E<((T q^(12))_x)^2> <= b_T + c for arbitrary K, beta, rho, any nonnegative
+    row-stochastic averaging matrix T with entries <= b_T (including symmetric
+    T), and any c >= 0 bounding all distinct-site absolute pairwise
+    cross-disorder expectations, with replicas independent given the two disorders; and (3)
+    the uniform local cross-disorder overlap limit |E<((T q^(12))_x)^2>| <=
+    epsilon under one positive entry threshold b bounding both K and T. The
+    Lean proof uses a finite Walsh sign expansion on averaged Gaussian bond
+    copies rather than the paper's Hermite expansion. Theorem 2.1 (Parisi
+    pressure), replica symmetry breaking, synchronization and spectral collapse
+    (Section 3), Ruelle probability cascades (Sections 4-5), zero-field
+    temperature chaos (Theorem 1.3(b), Proposition 6.3, and Theorem 6.4), the
+    quantitative decay rate and two-temperature disorder-chaos remark
+    (Remark 6.2), and separate formal specializations to specific graph
+    families remain outside this comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.PR, math-ph]
+  msc2020: [82B44, 60K35, 82D30, 60G15]
+sources:
+- title: Parisi's Replica Symmetry Breaking Proved for Fixed-Range Spin Glasses in High Dimensions
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25325454
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25325454
+  relationship: formalizes
+  note: >-
+    Public v2 TeX (commit fc722fde27ac77ee6176375896a603ea133ae0f7, Zenodo v2
+    record https://zenodo.org/records/25367099), Section 1.3 Theorem 1.3(a)
+    (lines 160-168) and Section 6.1 Theorem 6.1, equations (6.1)-(6.2) (lines
+    534-555 and 613-617). The Lean proof uses a finite Walsh sign expansion on
+    Gaussian bond copies rather than the printed Hermite expansion.
+- title: Theory of spin glasses
+  authors: [S. F. Edwards, P. W. Anderson]
+  id: 10.1088/0305-4608/5/5/017
+  type: paper
+  location: https://doi.org/10.1088/0305-4608/5/5/017
+  relationship: background
+  note: Introduces the original Edwards-Anderson short-range spin-glass model.
+- title: Solvable model of a spin-glass
+  authors: [D. Sherrington, S. Kirkpatrick]
+  id: 10.1103/PhysRevLett.35.1792
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.35.1792
+  relationship: background
+  note: Introduces the mean-field Sherrington-Kirkpatrick Gaussian spin-glass model (K_ij = 1/n).
+- title: Chaotic nature of the spin-glass phase
+  authors: [A. J. Bray, M. A. Moore]
+  id: 10.1103/PhysRevLett.58.57
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.58.57
+  relationship: background
+  note: Early physics formulation of disorder chaos in spin glasses.
+- title: Disorder chaos and multiple valleys in spin glasses
+  authors: [S. Chatterjee]
+  id: arXiv:0907.3381
+  type: paper
+  location: https://arxiv.org/abs/0907.3381
+  relationship: background
+  note: Proves zero-field disorder chaos for the mean-field Sherrington-Kirkpatrick model.
+- title: Spin glass phase at zero temperature in the Edwards-Anderson model
+  authors: [S. Chatterjee]
+  id: arXiv:2301.04112
+  type: paper
+  location: https://arxiv.org/abs/2301.04112
+  relationship: background
+  note: Introduces the zero-field spin-flip gauge parity argument for Edwards-Anderson spin glasses.
+- title: "Disorder chaos in short-range, diluted, and Lévy spin glasses"
+  authors: [W.-K. Chen, H. Kim, A. Sen]
+  id: 10.1214/25-AIHP1583
+  type: paper
+  location: https://doi.org/10.1214/25-AIHP1583
+  relationship: background
+  note: >-
+    Proves site disorder chaos on bounded-degree graphs at all temperatures
+    via the Hermite spectral and zero-field gauge method.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Universal zero-field disorder chaos for weighted Gaussian Ising spin glasses
+  abstract: >-
+    At zero external field, fixed inverse temperature beta > 0, and correlation
+    rho in (-1, 1), Lean proves uniform pairwise disorder chaos
+    |E[<sigma_x sigma_y>_{g^(1)} <sigma_x sigma_y>_{g^(2)}]| <= epsilon as the
+    largest entry of K tends to zero across all system sizes n, all symmetric
+    nonnegative row-stochastic variance matrices K, and all distinct sites
+    x != y; proves the finite-volume sitewise local overlap bound
+    E<((T q^(12))_x)^2> <= b_T + c for every nonnegative row-stochastic
+    averaging kernel T with entries <= b_T and every c >= 0 bounding
+    |E[<sigma_y sigma_z>_{g^(1)} <sigma_y sigma_z>_{g^(2)}]| over all y != z;
+    and proves uniform vanishing |E<((T q^(12))_x)^2>| <= epsilon as the
+    largest entries of both K and T tend to zero under one entry threshold b
+    bounding both K and T, using only Mathlib definitions and Lean's three
+    standard axioms.
+status:
+  completeness: partial
+  scope: >-
+    SpinGlassDisorderChaos.universal_zero_field_disorder_chaos alone is
+    compared. RegistryChallenge imports only Mathlib, introduces zero top-level
+    custom definitions (using nine explicit theorem-local let bindings) and
+    zero custom interface structures, and contains one intentional comparison
+    placeholder. RegistrySolution uses the same public Mathlib
+    imports and privately imports only the unconditional disorder-chaos module
+    SpinGlassHighDim.Proofs.LocalLimit, with zero open proofs and zero custom
+    axioms. Other modules of SpinGlassHighDim retained unchanged from the
+    public v2 release remain outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Anthropic Claude (coordination) and OpenAI
+      Codex (proof authoring and independent cold verification) produced the
+      underlying SpinGlassHighDim formalization in the private release carried
+      unchanged into public v2, with independent read-only review on Google
+      Gemini (and public v2 unchanged-proof check on Google Gemini). A separate
+      Google Gemini session packaged the standalone Mathlib-only
+      RegistryChallenge statement and RegistrySolution wrapper. Separate OpenAI
+      Codex sessions handled packaging operations and independent verification
+      of the packaged statement, scope, cold build, Comparator runs, and
+      negative control; the independent read-only reader from the original
+      private release carried into v2 returned on OpenAI Codex solely in a
+      read-only reader capacity, with no proof-authoring or verifier role in
+      either stage. No human verification of the Lean proof is claimed.
+fidelity:
+  divergences: >-
+    Formalizes Theorem 1.3(a) and Theorem 6.1, equations (6.1)-(6.2) of public
+    v2 (TeX lines 160-168, 534-555, and 613-617) with four documented details:
+    (1) Lean proves display (6.1) via a finite Walsh sign expansion on averaged
+    Gaussian bond copies, spin-flip gauge cut exploration, and antisymmetrized
+    bond erasure rather than the paper's Hermite expansion and Bessel-per-path
+    derivative bound; (2) standard Gaussian disorder variables are indexed over
+    all unordered pairs i < j (missing bonds K_ij = 0 receive coefficient
+    sqrt 0 = 0 and integrate out with factor 1, and diagonal entries K_ii do
+    not enter the Hamiltonian); (3) the local averaging matrix T in display
+    (6.2) requires only entrywise nonnegativity and row-stochasticity without
+    requiring symmetry (so every symmetric T is included), and the finite
+    inequality in conjunct (2) allows arbitrary real K, beta, and rho (with
+    Real.sqrt totalized to 0 on nonpositive arguments); (4) Theorem 2.1,
+    replica symmetry breaking, Section 3 synchronization and spectral collapse,
+    Sections 4-5 Ruelle cascades, zero-field temperature chaos (Theorem 1.3(b),
+    Proposition 6.3, and Theorem 6.4), Remark 6.2's quantitative decay rate
+    and two-temperature extension, and separate formal specializations to
+    specific graph families remain outside this comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    Separate independent OpenAI Codex sessions audited statement fidelity
+    against public v2 (Theorem 1.3(a) and Theorem 6.1, equations (6.1)-(6.2),
+    lines 160-168, 534-555, and 613-617) and passed independent cold build,
+    axiom checks, native leanchecker replay of all 35 declaring modules plus
+    one empty parent, sandboxed standard and paranoid lake comparator
+    (including standalone NanoDa 0.4.32), and a changed-definition negative
+    control. The original private release carried unchanged into public v2
+    received its independent read-only final audit on Google Gemini, and that
+    same reader returned on OpenAI Codex solely for read-only scope and
+    statement confirmation with no proof-authoring or verifier role in either
+    stage.
+alignment:
+  namespace: SpinGlassDisorderChaos
+  statements:
+  - source: >-
+      Theorem 1.3(a) and Theorem 6.1, equations (6.1)-(6.2) (public v2 TeX
+      lines 160-168, 534-555, and 613-617): (1) uniform pairwise zero-field
+      disorder chaos for beta > 0, rho in (-1, 1), and all symmetric
+      nonnegative row-stochastic K with entries <= b across all system sizes n
+      and distinct sites x != y; (2) finite-volume sitewise local overlap bound
+      E<((T q^(12))_x)^2> <= b_T + c for arbitrary K, beta, rho, nonnegative
+      row-stochastic T with entries <= b_T (including symmetric T), and c >= 0
+      bounding all absolute off-diagonal cross-disorder terms; (3) uniform local
+      cross-disorder overlap limit |E<((T q^(12))_x)^2>| <= epsilon with one
+      positive threshold b bounding both K and T.
+    lean: SpinGlassDisorderChaos.universal_zero_field_disorder_chaos
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional zero-field (h = 0) theorem using exact Gibbs normalization
+      and nested Gaussian integral order (outer g, inner g', correlated copy
+      rho*g + sqrt(1 - rho^2)*g'). Missing bonds K_ij = 0 contribute zero and
+      diagonal entries K_ii are omitted from the Hamiltonian. In conjunct (2),
+      Real.sqrt is totalized to 0 on nonpositive arguments outside K_ij >= 0 or
+      |rho| <= 1. Proved via a finite Walsh sign expansion on Gaussian bond
+      copies rather than the paper's Hermite expansion.

@@ -1,20 +1,23 @@
-# Lean proofs: Parisi pressure transfer and spectral collapse for high-dimensional spin glasses
+# Universal zero-field disorder chaos for weighted Gaussian Ising spin glasses
 
-This folder proves in Lean 4, with Lean's mathematical library, the following results of the paper for Gaussian Ising spin glasses with a symmetric nonnegative stochastic variance matrix. Lemma 2.2 (rounding to a simple regular graph), the pressure comparison, the reduction of Theorem 2.1 to regular graphs and its finite-size facts, Lemma 3.2, the universal zero-field disorder chaos of Theorem 6.1, display (6.1) (Theorem 1.3(a): uniformly in the size and in the variance matrix as its largest entry tends to 0, at every correlation in (−1, 1)), and its display (6.2), the vanishing of local cross-disorder overlaps, are proved outright. The weighted upper bound of Theorem 2.1 is proved given the regular-graph upper bound of Aronow–Lopatto. The unperturbed synchronization chain of Section 3 (Lemmas 3.1 and 3.3, the spectral collapse Theorem 3.4, Corollary 3.6) and Proposition 6.3 are proved given Theorem 2.1, with the differentiability of the SK limit in the temperature (for Lemma 3.1, Theorem 3.4 and Corollary 3.6(3)) or the high-temperature SK pressure (for Proposition 6.3). Every theorem uses only Lean's three standard axioms. Theorem 2.1 itself and the results of Sections 4 and 5 and Theorem 6.10 are not formalized.
+The [single compared theorem](RegistryChallenge.lean) proves universal zero-field disorder chaos for weighted Gaussian Ising spin glasses at fixed inverse temperature `β > 0` and disorder correlation `ρ ∈ (−1, 1)`: uniform pairwise cross-disorder correlation decay as the largest entry of `K` tends to zero across all system sizes `n`, all symmetric nonnegative row-stochastic variance matrices `K`, and all distinct sites `x ≠ y`; the finite-volume sitewise local overlap bound `E⟨((T q^(12))_x)^2⟩ ≤ b_T + c` for every nonnegative row-stochastic averaging kernel `T` with entries `≤ b_T` and every `c ≥ 0` bounding `|E[⟨σ_y σ_z⟩_{g^(1)} ⟨σ_y σ_z⟩_{g^(2)}]|` over all `y ≠ z`; and the uniform local cross-disorder overlap limit as the largest entries of both `K` and `T` tend to zero under one entry threshold `b` bounding both `K` and `T`, formalizing [Theorem 1.3(a) and Theorem 6.1, equations (6.1)–(6.2)](https://doi.org/10.5281/zenodo.25325454) (public `v2` TeX lines 160–168, 534–555, and 613–617) in Lean `v4.35.0`.
 
-What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO_READ.md).
+The [statement](RegistryChallenge.lean) imports only Mathlib, introduces zero top-level custom definitions (nine explicit theorem-local `let` bindings) and zero custom interface structures, and contains one intentional comparison placeholder. The [proof](RegistrySolution.lean) imports the same five Mathlib modules publicly and privately imports only the unconditional disorder-chaos module `SpinGlassHighDim.Proofs.LocalLimit`, with zero open proofs and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The [guide](WHAT_TO_READ.md) explains the Walsh-sign proof architecture and verification checks, and links the [4 mapped declarations](CLAIM_MAP.tsv). Theorem 2.1 (Parisi pressure), replica symmetry breaking, Section 3 synchronization and spectral collapse, Sections 4–5 Ruelle probability cascades, zero-field temperature chaos (Theorem 1.3(b), Proposition 6.3, and Theorem 6.4), Remark 6.2's quantitative decay rate and two-temperature extension, and separate formal proofs for specific graph families remain outside this comparison.
 
 ## How to verify
 
-1. Install Lean's toolchain manager `elan`: <https://lean-lang.org/install/>.
-2. In this folder, run
+Install Lean through elan, Git, Bash, Python 3, and GNU coreutils. From this directory run
 
-       bash scripts/check.sh
+```bash
+bash scripts/check.sh
+```
 
-   It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
+The first run downloads pinned Mathlib artifacts if not already cached. The independent statement module has one intentional comparison placeholder warning; `RegistrySolution` and `SpinGlassHighDim` compile with zero warnings and zero open proofs. The command checks frozen hashes, scans all Lean files, and verifies axiom dependencies for all 4 mapped declarations, ending with
 
-       Audited 25 distinct declarations across 25 mapped rows (9 unmapped).
-       PASS Published AUDIT.md matches the permitted axiom reports.
-       PASS Build, source scan and mapped declaration audit.
+```text
+PASS Build, source scan and mapped declaration audit.
+```
+
+Use `lake comparator` (and `lake comparator --paranoid`) in this directory to compare `RegistrySolution` against `RegistryChallenge`.
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).

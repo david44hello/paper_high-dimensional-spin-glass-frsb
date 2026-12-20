@@ -1,44 +1,15 @@
-# Parisi's Replica Symmetry Breaking Proved for Fixed-Range Spin Glasses in High Dimensions
+# Universal zero-field disorder chaos for weighted Gaussian Ising spin glasses
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v2` (December 17, 2026; `v1` preserved at tag `v1`)  
-**Preprint (Zenodo):** [latest version: 10.5281/zenodo.25325454](https://doi.org/10.5281/zenodo.25325454) ([v1: 10.5281/zenodo.25325455](https://doi.org/10.5281/zenodo.25325455))  
-**Lean 4 formalization (`v2`):** https://github.com/david44hello/paper_high-dimensional-spin-glass-frsb/tree/v2/lean
+The sole compared statement, `SpinGlassDisorderChaos.universal_zero_field_disorder_chaos`, uses only Mathlib definitions with zero top-level custom definitions (nine explicit theorem-local `let` bindings), zero custom interface structures, and zero custom axioms, and its proof in `lean/RegistrySolution.lean` uses zero open proofs and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) by privately importing the unconditional disorder-chaos proof chain in `SpinGlassHighDim.Proofs.LocalLimit`. At zero external field (`h = 0`), fixed inverse temperature `β > 0`, and disorder correlation `ρ ∈ (−1, 1)`, Lean proves uniform pairwise cross-disorder correlation decay as the largest entry of `K` tends to zero across all system sizes `n`, all symmetric nonnegative row-stochastic variance matrices `K`, and all distinct pairs `x ≠ y`; proves the finite-volume sitewise local overlap bound `b_T + c` for every nonnegative row-stochastic averaging kernel `T` with entries `≤ b_T` and every `c ≥ 0` bounding `|E[⟨σ_y σ_z⟩_{g^(1)} ⟨σ_y σ_z⟩_{g^(2)}]|` over all `y ≠ z`; and proves the uniform local cross-disorder overlap limit as the largest entries of both `K` and `T` tend to zero, formalizing [Theorem 1.3(a) and Theorem 6.1, equations (6.1)–(6.2)](https://doi.org/10.5281/zenodo.25325454) (public `v2` TeX lines 160–168, 534–555, and 613–617; [Zenodo `v2`](https://zenodo.org/records/25367099)).
 
-This repository contains the frozen `v2` manuscript ([`paper/high_dimensional_spin_glass_frsb_v2.pdf`](paper/high_dimensional_spin_glass_frsb_v2.pdf), 39 pages), public LaTeX source ([`paper/high_dimensional_spin_glass_frsb.tex`](paper/high_dimensional_spin_glass_frsb.tex)) and figures ([`paper/figures/`](paper/figures/)), and the Lean 4 formalization companion (`lean/` and `comparator/`) for *Parisi's Replica Symmetry Breaking Proved for Fixed-Range Spin Glasses in High Dimensions*.
+| Component | Verified result |
+|---|---|
+| Uniform pairwise zero-field disorder chaos (Theorem 6.1, display (6.1), lines 160–168 and 534–555) | For every `β > 0`, `ρ ∈ (−1, 1)`, and `ε > 0`, proves existence of a single positive threshold `b > 0` such that `\|E[⟨σ_x σ_y⟩_{g^(1)} ⟨σ_x σ_y⟩_{g^(2)}]\| ≤ ε` across every system size `n`, every symmetric nonnegative row-stochastic `K` with entries `≤ b`, and every distinct pair `x ≠ y`. |
+| Finite-volume local overlap bound (Theorem 6.1, display (6.2), lines 545–555 and 613–617) | For arbitrary `n`, `K`, `β`, `ρ`, every nonnegative row-stochastic averaging kernel `T` with entries `≤ b_T` (including every symmetric such `T`), and every `c ≥ 0` bounding all distinct-site absolute pairwise cross-disorder expectations `\|E[⟨σ_y σ_z⟩_{g^(1)} ⟨σ_y σ_z⟩_{g^(2)}]\|`, proves `E⟨((T q^(12))_x)^2⟩ ≤ b_T + c` at every site `x`, with replicas `σ^1, σ^2` independent given the two disorders. |
+| Uniform local disorder-chaos limit (Theorem 1.3(a) and Theorem 6.1, display (6.2), lines 166–168, 545–555, and 613–617) | For every `β > 0`, `ρ ∈ (−1, 1)`, and `ε > 0`, proves existence of one threshold `b > 0` such that `\|E⟨((T q^(12))_x)^2⟩\| ≤ ε` at every site `x` for every `n`, every symmetric nonnegative row-stochastic `K` with entries `≤ b`, and every nonnegative row-stochastic `T` with entries `≤ b`. |
 
-## Summary
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-For symmetric nonnegative stochastic variance matrices `K`, we prove that the expected free energy per spin of a Gaussian Ising spin glass converges uniformly to the Sherrington–Kirkpatrick (SK) Parisi formula as `max K_ij → 0`. That settles Aronow and Lopatto's general regular-graph problem with no symmetry or spectral assumptions. For unperturbed fixed-range walk-mixture matrices `K = J` built from the walk matrix `S` (such as `J = (S² + S³)/2` on high-dimensional tori or simple `D`-regular graphs as `D → ∞`), we prove local overlap synchronization and convergence to the SK Ruelle probability cascade. From that limit we deduce Ghirlanda–Guerra identities, ultrametricity, Poisson–Dirichlet weights, non-self-averaging, and zero-field full replica symmetry breaking for all `β > 1`, and we also prove zero-field local temperature chaos. For all vanishing-entry stochastic matrices, including nearest-neighbor models, we also establish uniform pairwise and local zero-field disorder chaos. Selected results of this paper are formalized in Lean.
+The sole comparison covers `SpinGlassDisorderChaos.universal_zero_field_disorder_chaos` (Theorem 1.3(a) and Theorem 6.1, equations (6.1)–(6.2) in the [public `v2` TeX](https://github.com/david44hello/paper_high-dimensional-spin-glass-frsb/blob/fc722fde27ac77ee6176375896a603ea133ae0f7/paper/high_dimensional_spin_glass_frsb.tex), lines 160–168, 534–555, and 613–617). The Lean proof uses a finite Walsh sign expansion on Gaussian bond copies rather than the paper's Hermite expansion. Theorem 2.1 (Parisi pressure), replica symmetry breaking, synchronization and spectral collapse (Section 3), Ruelle probability cascades (Sections 4–5), zero-field temperature chaos (Theorem 1.3(b), Proposition 6.3, and Theorem 6.4), the quantitative decay rate and two-temperature disorder-chaos extension in Remark 6.2, and separate formal proofs for specific graph families remain outside this comparison. The [claim map](lean/CLAIM_MAP.tsv) indexes the compared theorem together with its three underlying declarations in `SpinGlassHighDim`.
 
-## Repository Contents
-
-| Path | Description |
-| --- | --- |
-| `paper/high_dimensional_spin_glass_frsb_v2.pdf` | Frozen `v2` manuscript PDF (39 pages) |
-| `paper/high_dimensional_spin_glass_frsb.tex` | Public LaTeX source for `v2` |
-| `paper/figures/` | Vector PDF figures (`fig1_spin_glass_landscape.pdf`, `fig2_spectral_collapse.pdf`) |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`25` mapped declarations across `36` `.lean` files, `0` custom axioms, `0` cited axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, figures, repository metadata, and Lean companion |
-
-## Lean 4 Verification Scope
-
-- **`v2` carry-over note:** The `lean/` and `comparator/` directories carry over bit-for-bit unchanged from `v1`; all `25` formalized declarations retain their exact `v1` numbering, while non-formalized proofs were relocated in `v2` to Appendices A–D (Theorem 2.1 proof in Appendix A, Sections 4–5 in Appendices B–C, and the two-temperature cavity analysis of Section 6 in Appendix D).
-- **Scope (`25` mapped declarations across `25` mapped rows of `34` total rows: `16` unconditional + `9` conditional, `0` custom axioms, `0` cited axioms):** Universal zero-field disorder chaos (Theorem 1.3(a), displays `(6.1)` and `(6.2)` of Theorem 6.1) is formalized in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) from Lean's three standard axioms without further assumptions, together with Lemma 3.2, the rounding Lemma 2.2, and the reduction of Theorem 2.1 to regular graphs; the synchronization and spectral-collapse results of Section 3 (Lemmas 3.1 and 3.3, Theorem 3.4, and Corollary 3.6) and Proposition 6.3 at a uniformly random root are formalized given Theorem 2.1, and the pointwise weighted upper bound of Theorem 2.1 given Proposition 4.1 of Aronow and Lopatto. The proofs were checked with `lake comparator` using `nanoda 0.4.32`. Lemma 3.1, Theorem 3.4, and Corollary 3.6(3) also take the differentiability of the Parisi formula in `β` from Aronow and Lopatto, and Proposition 6.3 the high-temperature value `log 2 + β²/4`; Theorem 2.1 itself (Appendix A), Corollary 3.7, Sections 4 and 5 (Appendices B–C), and the two-temperature cavity analysis of Section 6 (Appendix D) are not formalized. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
-
-## How to Verify
-
-From the repository root:
-
-```bash
-sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
-(cd lean && bash scripts/check.sh)
-```
-
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
-
-## License
-
-- Manuscript, LaTeX source, and figures (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see LICENSE.
