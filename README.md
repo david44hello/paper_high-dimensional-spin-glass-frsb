@@ -1,31 +1,34 @@
 # Parisi's Replica Symmetry Breaking Proved for Fixed-Range Spin Glasses in High Dimensions
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v2` (December 17, 2026; `v1` preserved at tag `v1`)  
+**Version:** v3  
+**Permanent record:** https://mathpreprints.org/GRJTV.RVYMX  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25542422  
 **Preprint (Zenodo):** [latest version: 10.5281/zenodo.25325454](https://doi.org/10.5281/zenodo.25325454) ([v1: 10.5281/zenodo.25325455](https://doi.org/10.5281/zenodo.25325455))  
 **Lean 4 formalization (`v2`):** https://github.com/david44hello/paper_high-dimensional-spin-glass-frsb/tree/v2/lean
 
-This repository contains the frozen `v2` manuscript ([`paper/high_dimensional_spin_glass_frsb_v2.pdf`](paper/high_dimensional_spin_glass_frsb_v2.pdf), 39 pages), public LaTeX source ([`paper/high_dimensional_spin_glass_frsb.tex`](paper/high_dimensional_spin_glass_frsb.tex)) and figures ([`paper/figures/`](paper/figures/)), and the Lean 4 formalization companion (`lean/` and `comparator/`) for *Parisi's Replica Symmetry Breaking Proved for Fixed-Range Spin Glasses in High Dimensions*.
+This repository contains the frozen `v3` manuscript ([`paper/high_dimensional_spin_glass_frsb_v3.pdf`](paper/high_dimensional_spin_glass_frsb_v3.pdf), 39 pages), public LaTeX source ([`paper/high_dimensional_spin_glass_frsb.tex`](paper/high_dimensional_spin_glass_frsb.tex)) and figures ([`paper/figures/`](paper/figures/)), and the Lean 4 formalization companion (`lean/` and `comparator/`) for *Parisi's Replica Symmetry Breaking Proved for Fixed-Range Spin Glasses in High Dimensions*.
 
 ## Summary
 
-For symmetric nonnegative stochastic variance matrices `K`, we prove that the expected free energy per spin of a Gaussian Ising spin glass converges uniformly to the Sherrington–Kirkpatrick (SK) Parisi formula as `max K_ij → 0`. That settles Aronow and Lopatto's general regular-graph problem with no symmetry or spectral assumptions. For unperturbed fixed-range walk-mixture matrices `K = J` built from the walk matrix `S` (such as `J = (S² + S³)/2` on high-dimensional tori or simple `D`-regular graphs as `D → ∞`), we prove local overlap synchronization and convergence to the SK Ruelle probability cascade. From that limit we deduce Ghirlanda–Guerra identities, ultrametricity, Poisson–Dirichlet weights, non-self-averaging, and zero-field full replica symmetry breaking for all `β > 1`, and we also prove zero-field local temperature chaos. For all vanishing-entry stochastic matrices, including nearest-neighbor models, we also establish uniform pairwise and local zero-field disorder chaos. Selected results of this paper are formalized in Lean.
+For symmetric nonnegative stochastic variance matrices `K`, we prove that the expected free energy per spin of a Gaussian Ising spin glass converges uniformly to the Sherrington–Kirkpatrick (SK) Parisi formula as `max K_ij → 0`. That settles Aronow and Lopatto's general regular-graph problem with no symmetry or spectral assumptions. For unperturbed fixed-range walk-mixture matrices `K = J` built from the walk matrix `S` (such as `J = (S² + S³)/2` on high-dimensional tori or simple `D`-regular graphs as `D → ∞`), we prove local overlap synchronization and convergence to the SK Ruelle probability cascade. From that limit we deduce Ghirlanda–Guerra identities, ultrametricity, Poisson–Dirichlet weights, non-self-averaging, and zero-field full replica symmetry breaking for all `β > 1`, and we also prove zero-field local temperature chaos. For all vanishing-entry stochastic matrices, including nearest-neighbor models, we also establish uniform pairwise and local zero-field disorder chaos.
 
 ## Repository Contents
 
 | Path | Description |
 | --- | --- |
-| `paper/high_dimensional_spin_glass_frsb_v2.pdf` | Frozen `v2` manuscript PDF (39 pages) |
-| `paper/high_dimensional_spin_glass_frsb.tex` | Public LaTeX source for `v2` |
+| `paper/high_dimensional_spin_glass_frsb_v3.pdf` | Frozen `v3` manuscript PDF (39 pages) |
+| `paper/high_dimensional_spin_glass_frsb.tex` | Public LaTeX source for `v3` |
 | `paper/figures/` | Vector PDF figures (`fig1_spin_glass_landscape.pdf`, `fig2_spectral_collapse.pdf`) |
 | `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`25` mapped declarations across `36` `.lean` files, `0` custom axioms, `0` cited axioms) |
 | `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
 | `SHA256SUMS` | SHA-256 checksums for the manuscript, source, figures, repository metadata, and Lean companion |
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **`v2` carry-over note:** The `lean/` and `comparator/` directories carry over bit-for-bit unchanged from `v1`; all `25` formalized declarations retain their exact `v1` numbering, while non-formalized proofs were relocated in `v2` to Appendices A–D (Theorem 2.1 proof in Appendix A, Sections 4–5 in Appendices B–C, and the two-temperature cavity analysis of Section 6 in Appendix D).
-- **Scope (`25` mapped declarations across `25` mapped rows of `34` total rows: `16` unconditional + `9` conditional, `0` custom axioms, `0` cited axioms):** Universal zero-field disorder chaos (Theorem 1.3(a), displays `(6.1)` and `(6.2)` of Theorem 6.1) is formalized in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) from Lean's three standard axioms without further assumptions, together with Lemma 3.2, the rounding Lemma 2.2, and the reduction of Theorem 2.1 to regular graphs; the synchronization and spectral-collapse results of Section 3 (Lemmas 3.1 and 3.3, Theorem 3.4, and Corollary 3.6) and Proposition 6.3 at a uniformly random root are formalized given Theorem 2.1, and the pointwise weighted upper bound of Theorem 2.1 given Proposition 4.1 of Aronow and Lopatto. The proofs were checked with `lake comparator` using `nanoda 0.4.32`. Lemma 3.1, Theorem 3.4, and Corollary 3.6(3) also take the differentiability of the Parisi formula in `β` from Aronow and Lopatto, and Proposition 6.3 the high-temperature value `log 2 + β²/4`; Theorem 2.1 itself (Appendix A), Corollary 3.7, Sections 4 and 5 (Appendices B–C), and the two-temperature cavity analysis of Section 6 (Appendix D) are not formalized. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_high-dimensional-spin-glass-frsb/tree/v2/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-20-000110` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000110&version=1 registers 1 selected statement, for Theorem 1.3(a), on tag https://github.com/david44hello/paper_high-dimensional-spin-glass-frsb/tree/v2.01/lean ). 16 of 25 checked statements are proved unconditionally (including Theorem 1.3(a), Theorem 6.1, Lemmas 2.2 and 3.2, and the step from regular graphs to all variance matrices in Theorem 2.1), and 9 (the upper bound for the pressure in Theorem 2.1 at each fixed temperature and field, Lemmas 3.1 and 3.3, Theorem 3.4 with a consequence for polynomials, the three parts of Corollary 3.6, and Proposition 6.3 at a random vertex) are proved from Proposition 4.1 of Aronow and Lopatto for the upper bound, and for the others from Theorem 2.1 of this paper, in part with the differentiability or the high-temperature value of the Parisi formula from Aronow and Lopatto, where Lean defines m by the derivative of that formula, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem 1.1, Theorem 1.2, Theorem 1.3(b), and Theorem 2.1 are not formalized as stated.
+
+See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
 
 ## How to Verify
 
