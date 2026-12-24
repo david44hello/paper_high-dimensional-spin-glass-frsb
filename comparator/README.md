@@ -1,6 +1,6 @@
 # Comparing the statements
 
-`Challenge.lean` states the 25 theorems of `lean/SpinGlassHighDim/Paper/Statements.lean` with their proofs left open. `comparator.json` lists them and permits only the axioms `propext`, `Classical.choice` and `Quot.sound`. `lake comparator` builds both sides in a sandbox. It checks that each listed theorem is proved in the library with exactly the challenge's statement, using only those axioms.
+`Challenge.lean` states the 37 theorems of `lean/SpinGlassHighDim/Paper/Statements.lean` with their proofs left open. `comparator.json` lists them and permits only the axioms `propext`, `Classical.choice` and `Quot.sound`. `lake comparator` builds both sides in a sandbox. It checks that each listed theorem is proved in the library with exactly the challenge's statement, using only those axioms.
 
 ## How to run
 
